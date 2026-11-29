@@ -1,2 +1,27 @@
 # DocGPT
-Medical AI agent for clinician-reviewed clinical notes, summaries, patient replies, and referrals.
+
+![DocGPT logo](https://www.agentivex.online/agent-logos/docgpt.png)
+
+**Medical Agent by [AgentiveX](https://www.agentivex.online/)**
+
+Drafts clinical notes, chart summaries, patient replies, and referral letters in your templates—with every draft reviewed by a clinician.
+
+## What DocGPT does
+
+- Drafts clinical notes and chart summaries
+- Prepares patient messages and referral letters
+- Keeps a clinician in the review loop for every draft
+
+[Meet DocGPT](https://www.agentivex.online/agents/docgpt)
+
+## About this repository
+
+This starter repository contains product information for DocGPT. Application source code is not included in this initial setup.
+
+## Support
+
+For help, visit [saadmaz.com/contact](https://saadmaz.com/contact) or email [hello@saadmaz.com](mailto:hello@saadmaz.com).
+
+## License
+
+No license file is included at this time.
