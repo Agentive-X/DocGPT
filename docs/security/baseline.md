@@ -20,6 +20,13 @@ This baseline is a set of required design goals, not evidence that controls are 
 
 Clinical error, unsafe urgency triage, disclosure of PHI, cross-patient retrieval, and unverified citations. Require clinician evaluation and approval; disclaimers do not replace clinical governance.
 
+## Prototype controls and limitations
+
+- The prototype has no free-text, upload, EHR, or patient-data endpoint; the API serves one fixed fictional example with GET only.
+- No AI/model, clinical decision, diagnosis, triage, treatment recommendation, chart write, or patient communication is implemented.
+- Run locally on loopback only. Do not expose the API or use it for patient care.
+- These limitations do not establish HIPAA compliance or readiness to process PHI. Customer roles, applicable contracts/BAAs, risk analysis, retention, access controls, and clinical governance remain unresolved.
+
 ## Compliance boundary
 
 Assess legal obligations from actual data, customer relationship, compensation, workflow, and jurisdiction. Do not rely on product disclaimers alone. No HIPAA, GLBA/FTC Safeguards, securities, tax, legal-practice, or other compliance claim is made by this document.

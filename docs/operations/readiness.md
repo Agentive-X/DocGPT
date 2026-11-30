@@ -2,7 +2,7 @@
 
 ## Current status
 
-No application runtime, deployment, or operational controls are present in this starter repository; production readiness is not established.
+DocGPT has a local synthetic-demo UI and API with focused tests and CI. There is no deployment configuration, authentication, persistence, clinical integration, production support model, or production readiness assessment. The prototype is not for clinical use and must not receive PHI.
 
 ## Before any production launch
 
@@ -16,7 +16,7 @@ No application runtime, deployment, or operational controls are present in this 
 
 ## Runbook links
 
-No product runbook exists yet; deployment and incident-response documentation are phase gates.
+No production runbook exists. Local setup and checks are documented in the repository [README](../../README.md); deployment and incident-response documentation remain phase gates.
 
 ## Release status
 

@@ -4,9 +4,11 @@
 
 Target architecture brief, not an implementation or compliance assertion. Keep this document synchronized with the actual deployment and approved product scope.
 
-## Current repository evidence
+## Current implementation
 
-The repository README describes a product starter and states that application source code is not included.
+The local prototype has a React/TypeScript UI under `apps/web` and a FastAPI service under `services/api`. The UI requests `GET /api/v1/demo-note`, which returns one fixed fictional administrative note. There is no request body, user-supplied content, file upload, model call, clinical decision logic, persistence, or external integration.
+
+The API is intended to run on loopback and allows only the local Vite development origins. This is a local demonstration boundary, not a production security architecture.
 
 ## Target service boundary
 
@@ -24,6 +26,8 @@ This product owns its domain workflow, API/UI, data model, evaluations, and prod
 ## Product-specific data and controls
 
 Potentially identifiable health information, clinical notes, transcripts, patient messages, and provider identity. Do not process real PHI until customer role, HIPAA applicability, contract/BAA, risk analysis, access controls, retention, and provider terms are reviewed.
+
+The prototype contains only its fixed fictional sample and has no patient-data input route. This does not satisfy requirements for a clinical system or make future PHI processing safe.
 
 ## Dependencies and failure behavior
 
