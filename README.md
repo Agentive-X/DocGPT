@@ -4,27 +4,50 @@
 
 **Medical Agent by [AgentiveX](https://www.agentivex.online/)**
 
-Drafts clinical notes, chart summaries, patient replies, and referral letters in your templates—with every draft reviewed by a clinician.
+DocGPT's product direction is clinician-reviewed clinical documentation. This repository currently contains only a local synthetic prototype that previews one fixed, fictional administrative note.
 
-## What DocGPT does
+## Prototype boundary
 
-- Drafts clinical notes and chart summaries
-- Prepares patient messages and referral letters
-- Keeps a clinician in the review loop for every draft
+- The API returns one fixed synthetic example. The UI has no free-text, file-upload, patient-record, or EHR input.
+- No real patient information is accepted, stored, or transmitted. Do not use the prototype for patient care or enter PHI.
+- No AI/model, diagnosis, triage, treatment recommendation, chart write, patient message, authentication, or persistence is implemented.
+- The output is a static sample, not a medical record or clinical guidance. Healthcare governance remains necessary before any clinical use.
 
 [Meet DocGPT](https://www.agentivex.online/agents/docgpt)
 
-## About this repository
+## Local development
 
-This starter repository contains product information for DocGPT. Application source code is not included in this initial setup.
+Requirements: Node.js 22+ and Python 3.11+.
 
-## Support
+Create a Python virtual environment and install the pinned API/test dependencies:
 
-For help, visit [saadmaz.com/contact](https://saadmaz.com/contact) or email [hello@saadmaz.com](mailto:hello@saadmaz.com).
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r services\api\requirements.txt
+```
 
-## License
+Start the API in one terminal:
 
-No license file is included at this time.
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn services.api.app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Install and start the web app in another terminal:
+
+```powershell
+npm ci --prefix apps\web
+npm run dev --prefix apps\web
+```
+
+Open the local Vite URL printed in the terminal. The API listens only on loopback.
+
+## Checks
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest services\api\tests
+npm ci --prefix apps\web
+npm run build --prefix apps\web
+```
 
 ## Engineering documentation
 
