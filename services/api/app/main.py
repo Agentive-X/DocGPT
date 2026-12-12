@@ -1,6 +1,8 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
+
+from .intake import NoteIntakeRequest, NoteIntakeResult, find_identifiers, process_intake
 
 
 class DemoSection(BaseModel):
@@ -54,7 +56,7 @@ app.add_middleware(
         "http://127.0.0.1:5173",
         "http://localhost:5173",
     ],
-    allow_methods=["GET"],
+    allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
 )
 
@@ -67,3 +69,17 @@ def health_check() -> dict[str, str]:
 @app.get("/api/v1/demo-note", response_model=DemoNote)
 def get_demo_note() -> DemoNote:
     return DEMO_NOTE
+
+
+@app.post("/api/v1/note-intake", response_model=NoteIntakeResult)
+def create_note_intake(request: NoteIntakeRequest) -> NoteIntakeResult:
+    identifiers = find_identifiers(request.dictation)
+    if identifiers:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "message": "Possible patient identifiers were found. Remove them and use synthetic or de-identified text.",
+                "identifiers": [finding.model_dump() for finding in identifiers],
+            },
+        )
+    return process_intake(request)

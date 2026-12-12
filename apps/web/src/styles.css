@@ -212,3 +212,6 @@ footer p {
     flex-direction: column-reverse;
   }
 }
+.intake-panel { margin-top: 32px; }
+.intake-panel textarea { width: 100%; }
+.urgent-banner { margin: 12px 0; padding: 12px 16px; border-radius: 8px; border: 2px solid #b42318; background: #fef3f2; color: #7a271a; }

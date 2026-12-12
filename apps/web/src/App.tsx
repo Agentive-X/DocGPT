@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { NoteIntakePanel } from "./NoteIntakePanel";
 import { fetchSyntheticDemoNote } from "./api";
 import type { DemoNote } from "./types";
 
@@ -101,6 +102,7 @@ export default function App() {
           evaluation, and clinician approval.
         </p>
       </footer>
+      <NoteIntakePanel />
     </main>
   );
 }

@@ -6,9 +6,7 @@ This working product brief is based on the public product page reviewed on 2026-
 
 ## MVP implementation status
 
-The current local prototype displays one fixed, fictional administrative note example. The UI has no free-text or file input, and the API only serves the static sample. No real patient information is accepted or stored.
-
-The prototype has no AI/model integration, diagnosis, triage, treatment recommendations, EHR connection, chart write, patient messaging, authentication, or persistence. It is not for clinical use. No statement about HIPAA applicability or compliance is made.
+The local prototype accepts synthetic or de-identified dictation (`POST /api/v1/note-intake`). It rejects text that appears to contain patient identifiers, escalates urgent red-flag symptoms, and sorts clinician-labeled lines into SOAP sections verbatim. It generates no clinical content, diagnosis, triage decision, or treatment suggestion; outputs are drafts requiring clinician review. There is no model, EHR connection, authentication, or persistence. No statement about HIPAA applicability or compliance is made. See [HANDOFF](../HANDOFF.md).
 
 ## Users and outcome
 
@@ -22,10 +20,9 @@ Clinical documentation assistant that drafts visit notes, chart summaries, patie
 
 ## Prototype workflow
 
-1. Load a fixed fictional example from the local API.
-2. Review the static note sections and explicit non-clinical limitations.
-
-This prototype does not implement the target clinical workflows above.
+1. Paste synthetic dictation with optional section labels.
+2. If identifiers are found, remove them and retry; if red flags are found, the result leads with an escalation notice.
+3. Review the verbatim draft sections; nothing is saved or sent.
 
 ## Guardrails and non-goals
 
