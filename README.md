@@ -6,6 +6,8 @@
 
 DocGPT's product direction is clinician-reviewed clinical documentation. This repository currently contains only a local synthetic prototype that previews one fixed, fictional administrative note.
 
+See [docs/HANDOFF.md](docs/HANDOFF.md) for the current plan and status, including safety-first note intake (`POST /api/v1/note-intake`).
+
 ## Prototype boundary
 
 - The API returns one fixed synthetic example. The UI has no free-text, file-upload, patient-record, or EHR input.
